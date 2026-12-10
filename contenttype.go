@@ -4,6 +4,7 @@ import (
 	"errors"
 	"io"
 	"net/http"
+	"slices"
 )
 
 var (
@@ -41,10 +42,8 @@ func NewContentTypeDetector(allowed ...string) ContentTypeDetector {
 			return "", err
 		}
 		t := http.DetectContentType(b)
-		for _, one := range allowed {
-			if one == t {
-				return t, nil
-			}
+		if slices.Contains(allowed, t) {
+			return t, nil
 		}
 		return "", ErrContentTypeNotAllowed
 	}
